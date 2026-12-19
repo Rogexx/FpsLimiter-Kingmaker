@@ -1,0 +1,9 @@
+{
+  "Id": "KingmakerFpsLimiter",
+  "DisplayName": "FPS Limiter",
+  "Author": "Rogexx",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.21.0",
+  "AssemblyName": "KingmakerFpsLimiter.dll",
+  "EntryMethod": "KingmakerFpsLimiter.Main.Load"
+}

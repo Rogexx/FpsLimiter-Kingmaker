@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>KingmakerFpsLimiter</AssemblyName>
+    <RootNamespace>KingmakerFpsLimiter</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!--
+    Game folder resolution order:
+      1. -p:KingmakerDir="..."  (command line)
+      2. KINGMAKER_DIR environment variable
+      3. Default Steam path below
+  -->
+  <PropertyGroup>
+    <KingmakerDir Condition="'$(KingmakerDir)' == '' and '$(KINGMAKER_DIR)' != ''">$(KINGMAKER_DIR)</KingmakerDir>
+    <KingmakerDir Condition="'$(KingmakerDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Pathfinder Kingmaker</KingmakerDir>
+    <ManagedDir>$(KingmakerDir)\Kingmaker_Data\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="UnityModManager">
+      <HintPath>$(ManagedDir)\UnityModManager\UnityModManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ManagedDir)\UnityModManager\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Unity 2018+ splits the engine into modules; these are only used if the files exist -->
+    <Reference Include="UnityEngine.CoreModule" Condition="Exists('$(ManagedDir)\UnityEngine.CoreModule.dll')">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule" Condition="Exists('$(ManagedDir)\UnityEngine.IMGUIModule.dll')">
+      <HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="BeforeResolveReferences">
+    <Error Condition="!Exists('$(ManagedDir)\UnityModManager\UnityModManager.dll')"
+           Text="Game files not found at '$(KingmakerDir)'. Set the KINGMAKER_DIR environment variable or pass -p:KingmakerDir=&quot;path\to\Pathfinder Kingmaker&quot;." />
+  </Target>
+
+</Project>
