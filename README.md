@@ -1,6 +1,6 @@
 # FPS Limiter for Pathfinder: Kingmaker
 
-A small [Unity Mod Manager](https://www.nexusmods.com/site/mods/21) mod that adds an in-game FPS limiter to **Pathfinder: Kingmaker**, which has no frame rate cap of its own.
+[Unity Mod Manager](https://www.nexusmods.com/site/mods/21) mod that adds an in-game FPS limiter to **Pathfinder: Kingmaker**, which has no frame rate cap of its own.
 
 Useful if the game runs at hundreds of FPS in menus or light scenes, heats up your GPU or laptop, or you simply want a steady cap without external tools.
 
@@ -41,11 +41,6 @@ dotnet build -c Release
 You can also pass the path directly: `dotnet build -c Release -p:KingmakerDir="D:\Games\Pathfinder Kingmaker"`.
 
 The output is `bin\Release\net48\KingmakerFpsLimiter.dll`. The build does not touch your game folder. To install it, put `KingmakerFpsLimiter.dll` and `Info.json` together in a zip (both at the root of the zip) and add it with Unity Mod Manager, or copy both files to `<game folder>\Mods\KingmakerFpsLimiter\`.
-
-## FAQ
-**The cap doesn't seem to work.** Make sure *Limit FPS* is on and that no driver or third-party limiter (NVIDIA Control Panel, RTSS, etc.) is set lower than your value.
-
-**Does it work with Pathfinder: Wrath of the Righteous?** No, this mod targets Kingmaker only.
 
 ## License
 [MIT](LICENSE)
