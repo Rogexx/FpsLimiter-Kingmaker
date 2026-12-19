@@ -16,7 +16,7 @@ Useful if the game runs at hundreds of FPS in menus or light scenes, heats up yo
 - Unity Mod Manager installed for the game
 
 ## Installation
-1. Download the latest zip from the [Releases](../../releases) page (or Nexus Mods).
+1. Download the latest zip from the [Releases](../../releases) or [Nexus Mods](https://www.nexusmods.com/pathfinderkingmaker/mods/481)
 2. Open Unity Mod Manager, select Pathfinder: Kingmaker, go to the **Mods** tab and drag the zip in (or click **Install Mod**).
 3. Start the game, press **Ctrl+F10** to open the mod menu and configure the limiter.
 
